@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+    <meta title="BF AGE Engine"
+          package="com.bfage.engine"
+          version="1.0.0"
+          company="BF AGE" />
+
+    <app main="Main" path="Export" file="BF AGE Engine"
+         windowWidth="1280" windowHeight="720"
+         fps="60" />
+
+    <source path="Source" />
+
+    <haxelib name="flixel" />
+    <haxelib name="flixel-addons" />
+
+    <assets path="Assets" rename="assets" />
+
+    <define name="FLX_NO_DEBUG" />
+    <define name="HXCPP_LINUX_ARM64" />
+</project>
