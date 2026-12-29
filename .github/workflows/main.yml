@@ -29,15 +29,14 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android components
+      - name: Install Android SDK and NDK
         run: |
+          sdkmanager --licenses
           sdkmanager --install \
             "platforms;android-33" \
             "build-tools;33.0.2" \
+            "platform-tools" \
             "ndk;21.4.7075529"
-
-          echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/21.4.7075529" >> $GITHUB_ENV
-          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/21.4.7075529" >> $GITHUB_ENV
 
       - name: Install Haxe libraries
         run: |
@@ -50,13 +49,21 @@ jobs:
           haxelib install hxcpp 4.2.1
           haxelib set hxcpp 4.2.1
 
+      - name: Configure Lime Android
+        run: |
+          haxelib run lime config ANDROID_SDK "$ANDROID_SDK_ROOT"
+          haxelib run lime config ANDROID_NDK_ROOT "$ANDROID_SDK_ROOT/ndk/21.4.7075529"
+          haxelib run lime config JAVA_HOME "$JAVA_HOME"
+          haxelib run lime config ANDROID_SETUP true
+
       - name: Build Android APK
-        run: haxelib run lime build android -verbose
+        run: |
+          haxelib run lime build android -verbose
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BF-AGE-Engine-APK
-          path: Export/android/bin/**/*.apk
+          path: Export/**/*.apk
           if-no-files-found: error
           
