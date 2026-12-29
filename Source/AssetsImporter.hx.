@@ -1,1 +1,77 @@
 
+package;
+
+import haxe.io.Bytes;
+import haxe.zip.Reader;
+import haxe.zip.Entry;
+import haxe.ds.StringMap;
+import sys.io.File;
+import sys.FileSystem;
+import lime.system.System;
+
+class AssetsImporter
+{
+    public static function getImportFolder():String
+    {
+        var base = System.applicationStorageDirectory;
+        var folder = base + "/ImportedAssets";
+
+        if (!FileSystem.exists(folder))
+            FileSystem.createDirectory(folder);
+
+        return folder;
+    }
+
+    public static function inspectZip(path:String):String
+    {
+        if (!FileSystem.exists(path))
+            return "ZIP file not found";
+
+        if (!path.toLowerCase().endsWith(".zip"))
+            return "Please select a ZIP file";
+
+        try
+        {
+            var input = File.read(path, true);
+            var entries = Reader.readZip(input);
+            input.close();
+
+            var count = 0;
+
+            for (entry in entries)
+            {
+                if (entry.fileName == null)
+                    continue;
+
+                var name = entry.fileName;
+
+                if (name.indexOf("..") >= 0 ||
+                    StringTools.startsWith(name, "/") ||
+                    name.indexOf("\\") >= 0)
+                    continue;
+
+                if (!entry.fileName.endsWith("/"))
+                    count++;
+            }
+
+            return "ZIP checked successfully. Files found: " + count;
+        }
+        catch (e:Dynamic)
+        {
+            return "ZIP error: " + Std.string(e);
+        }
+    }
+
+    public static function getSupportedFolders():Array<String>
+    {
+        return [
+            "images",
+            "data",
+            "songs",
+            "music",
+            "weeks",
+            "shared"
+        ];
+    }
+}
+
