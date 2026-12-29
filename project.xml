@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <project>
     <meta title="BF AGE Engine"
@@ -8,6 +9,12 @@
     <app main="Main" path="Export" file="BF AGE Engine"
          windowWidth="1280" windowHeight="720"
          fps="60" />
+
+    <window width="1280" height="720" fps="60"
+            background="#0C0C14" />
+
+    <window if="mobile" orientation="landscape"
+            fullscreen="true" width="0" height="0" />
 
     <source path="Source" />
 
